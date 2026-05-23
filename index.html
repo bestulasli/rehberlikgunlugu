@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rehberlik Günlüğü - Modern Eğitim ve Rehberlik Portalı</title>
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Reset & Global Layout */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2f5 0%, #dde4ec 50%, #c9d6e4 100%);
+            background-attachment: fixed;
+            color: #1d1d1f;
+            line-height: 1.6;
+            padding: 40px 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Container (The Floating Premium Tablet Canvas matching the mockups) */
+        .site-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 32px;
+            padding: 30px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        /* Apple Navigation Bar Style */
+        .app-header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 16px 35px;
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 19px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #1d1d1f;
+            text-decoration: none;
+        }
+
+        .logo-area::before {
+            content: "";
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 4px;
+        }
+
+        .nav-menu a {
+            color: #515154;
+            font-weight: 500;
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-menu a:hover, .nav-menu .active a {
+            background-color: #e8ecef;
+            color: #000000;
+        }
+
+        /* Two Column Grid Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        /* Content Area & Post Cards */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .post-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 10px 45px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .post-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.05);
+        }
+
+        .post-image-wrapper {
+            width: 100%;
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.01);
+            background-color: #f4f7f9;
+        }
+
+        .post-image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .post-meta {
+            font-size: 13px;
+            color: #86868b;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .post-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1d1d1f;
+            letter-spacing: -0.03em;
+            margin-bottom: 14px;
+            line-height: 1.3;
+        }
+
+        .post-excerpt {
+            font-size: 15px;
+            color: #515154;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* Pill Buttons */
+        .btn-pill {
+            display: inline-block;
+            background-color: #e8ecef;
+            color: #1d1d1f;
+            padding: 12px 28px;
+            border-radius: 14px;
+            font-weight: 500;
+            font-size: 13px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-pill:hover {
+            background-color: #dcdfe2;
+            transform: scale(1.02);
+        }
+
+        /* Sidebar & Widgets */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .widget-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .widget-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 20px;
+            letter-spacing: -0.01em;
+        }
+
+        /* Author Widget Profile */
+        .profile-box {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .profile-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .profile-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 8px;
+        }
+
+        .profile-desc {
+            font-size: 13px;
+            color: #515154;
+            line-height: 1.5;
+        }
+
+        /* Tags / Labels Cloud Box */
+        .tags-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag-item {
+            background-color: #f0f2f5;
+            color: #424245;
+            padding: 7px 15px;
+            border-radius: 12px;
+            font-size: 12px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .tag-item:hover {
+            background-color: #e1e4e8;
+            color: #000000;
+        }
+
+        /* Search input bar Box */
+        .search-box-input {
+            width: 100%;
+            background-color: #edeff2;
+            border: none;
+            border-radius: 14px;
+            padding: 14px 22px;
+            color: #1d1d1f;
+            font-size: 14px;
+            transition: background-color 0.2s;
+            outline: none;
+        }
+
+        .search-box-input:focus {
+            background-color: #e4e7ec;
+        }
+
+        /* Recent Posts list widget */
+        .recent-posts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            list-style: none;
+        }
+
+        .recent-item {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .recent-thumb {
+            width: 60px;
+            height: 45px;
+            border-radius: 8px;
+            object-fit: cover;
+            background-color: #f4f7f9;
+        }
+
+        .recent-info {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .recent-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1d1d1f;
+            line-height: 1.3;
+        }
+
+        .recent-date {
+            font-size: 11px;
+            color: #86868b;
+        }
+
+        /* Footer Copyright box */
+        .app-footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 13px;
+            color: #86868b;
+            padding-top: 10px;
+        }
+
+        /* Responsive Breakpoints Rules */
+        @media (max-width: 960px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            body {
+                padding: 15px 10px;
+            }
+            .site-container {
+                padding: 15px;
+                border-radius: 20px;
+            }
+            .app-header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="site-container">
+        
+        <!-- Apple Premium Header Navigation Bar -->
+        <header class="app-header">
+            <a href="#" class="logo-area">REHBERLİK GÜNLÜĞÜ</a>
+            <ul class="nav-menu">
+                <li class="active"><a href="#">Ana Sayfa</a></li>
+                <li><a href="#">LGS Rehberi</a></li>
+                <li><a href="#">Veli Akademisi</a></li>
+                <li><a href="#">Kaynaklar</a></li>
+                <li><a href="#">Hakkımda</a></li>
+            </ul>
+        </header>
+
+        <!-- Main Workspace Two-Column Grid -->
+        <main class="main-grid">
+            
+            <!-- Left Side Main Content Content Area -->
+            <section class="content-area">
+                
+                <!-- Main Post Card -->
+                <article class="post-card">
+                    <div class="post-image-wrapper">
+                        <!-- Unsplash high quality educational context vector placeholder image -->
+                        <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=1200" alt="Modern Eğitimde Rehberlik">
+                    </div>
+                    <div class="post-meta">Yazar: Dr. Elif Yılmaz | 12 Mayıs 2026</div>
+                    <h2 class="post-title">Modern Eğitimde Rehberliğin Rolü ve Öğrenci Gelişimi</h2>
+                    <p class="post-excerpt">Modern eğitim süreçlerinde psikolojik danışmanlık ve rehberlik, öğrencilerin akademik başarılarının ötesinde, bireysel ve sosyal becerilerinin gelişiminde de kritik bir rol oynamaktadır. Çağdaş yaklaşımlarla desteklenen rehberlik modelleri, öğrencilerin potansiyellerini en üst düzeye çıkarmayı hedefler...</p>
+                    <a href="#" class="btn-pill">Devamını Oku</a>
+                </article>
+
+                <!-- Second Post Card -->
+                <article class="post-card">
+                    <div class="post-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200" alt="YKS ve LGS Sınav Sistemi">
+                    </div>
+                    <div class="post-meta">Yazar: Dr. Elif Yılmaz | 08 Mayıs 2026</div>
+                    <h2 class="post-title">LGS ve YKS Sınav Dönemlerinde Aile İçi İletişim Stratejileri</h2>
+                    <p class="post-excerpt">Sınav dönemleri hem öğrenciler hem de aileler için yüksek stresli süreçler olabilmektedir. Bu süreçte doğru bir aile içi iletişim modeli kurmak, öğrencinin kaygısını azaltırken performansını ve odaklanma yeteneğini doğrudan pozitif yönde etkiler...</p>
+                    <a href="#" class="btn-pill">Devamını Oku</a>
+                </article>
+
+            </section>
+
+            <!-- Right Side Sidebar Column Widgets Area -->
+            <aside class="sidebar">
+                
+                <!-- Search Box Widget -->
+                <div class="widget-card">
+                    <h3 class="widget-title">Arama</h3>
+                    <input type="text" class="search-box-input" placeholder="Sitede ara...">
+                </div>
+
+                <!-- Profile About Me Widget -->
+                <div class="widget-card">
+                    <h3 class="widget-title">Hakkımda</h3>
+                    <div class="profile-box">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=200" alt="Yazar Profil Fotoğrafı" class="profile-img">
+                        <h4 class="profile-name">Dr. Elif Yılmaz</h4>
+                        <p class="profile-desc">Uzman Psikolojik Danışman ve Eğitim Programcısı. Eğitim süreçleri, sınav rehberliği ve öğrenci motivasyonu üzerine makaleler yayınlamaktadır.</p>
+                    </div>
+                </div>
+
+                <!-- Dynamic Labels / Tags Badge Cloud Widget -->
+                <div class="widget-card">
+                    <h3 class="widget-title">Etiketler</h3>
+                    <div class="tags-cloud">
+                        <a href="#" class="tag-item">Eğitim</a>
+                        <a href="#" class="tag-item">LGS Rehberi</a>
+                        <a href="#" class="tag-item">Veli Akademisi</a>
+                        <a href="#" class="tag-item">Kaynaklar</a>
+                        <a href="#" class="tag-item">Hakkımda</a>
+                        <a href="#" class="tag-item">Motivasyon</a>
+                    </div>
+                </div>
+
+                <!-- Recent Posts List Widget -->
+                <div class="widget-card">
+                    <h3 class="widget-title">Son Yazılar</h3>
+                    <ul class="recent-posts-list">
+                        <li>
+                            <a href="#" class="recent-item">
+                                <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=150" alt="Thumb" class="recent-thumb">
+                                <div class="recent-info">
+                                    <div class="recent-title">Modern Eğitimde Rehberlik</div>
+                                    <div class="recent-date">12 Mayıs 2026</div>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="recent-item">
+                                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=150" alt="Thumb" class="recent-thumb">
+                                <div class="recent-info">
+                                    <div class="recent-title">Sınav Döneminde İletişim</div>
+                                    <div class="recent-date">08 Mayıs 2026</div>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </aside>
+
+        </main>
+
+        <!-- App Shared Premium Footer Layout -->
+        <footer class="app-footer">
+            <p>&copy; 2026 Rehberlik Günlüğü. Tüm Hakları Saklıdır. Apple Stilinde Tasarlanmıştır.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
